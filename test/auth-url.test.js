@@ -14,6 +14,9 @@ test("rejects malformed and oversized locale preferences", () => {
   assert.equal(validateUiLocales("fr<script>"), null);
   assert.equal(validateUiLocales("a".repeat(257)), null);
   assert.equal(validateUiLocales("en ar ur id tr fr ru de es it pt"), null);
+  assert.equal(validateUiLocales("en\tar"), null);
+  assert.equal(validateUiLocales("en\nar"), null);
+  assert.equal(validateUiLocales("en\rar"), null);
 });
 
 test("adds ui_locales only when supplied", () => {
