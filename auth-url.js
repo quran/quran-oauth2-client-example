@@ -5,7 +5,8 @@ function validateUiLocales(value) {
   if (value === undefined || value === "") return undefined;
   if (typeof value !== "string" || value.length > MAX_UI_LOCALES_LENGTH) return null;
 
-  const locales = value.trim().split(/\s+/);
+  if (/[\t\r\n\f\v]/.test(value)) return null;
+  const locales = value.trim().split(/ +/);
   if (!locales.length || locales.length > MAX_UI_LOCALES) return null;
 
   try {
